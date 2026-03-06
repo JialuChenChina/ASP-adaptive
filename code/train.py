@@ -1,3 +1,4 @@
+from torch_geometric.utils import dropout_edge
 import argparse
 import os.path as osp
 import random
@@ -19,8 +20,8 @@ from eval import label_classification
 def train(model: Model, x, edge_index, kg_edge_index, optimizer):
     model.train()
     optimizer.zero_grad()
-    edge_index = dropout_adj(edge_index, p=args.drop_edge_rate)[0]
-    kg_edge_index = dropout_adj(kg_edge_index, p=args.drop_kg_edge_rate)[0]
+    edge_index = dropout_edge(edge_index, p=args.drop_edge_rate)[0]
+    kg_edge_index = dropout_edge(kg_edge_index, p=args.drop_kg_edge_rate)[0]
     h0, h1, z0, z1 = model(x, edge_index, kg_edge_index)
     loss = model.loss(h0, h1, z0, z1)
     loss.backward()
