@@ -1,3 +1,13 @@
+import numpy as np
+
+# Utility function: convert scipy sparse matrix to tuple
+def sparse_to_tuple(sparse_mx):
+    """Convert sparse matrix to tuple representation."""
+    sparse_mx = sparse_mx.tocoo()
+    coords = np.vstack((sparse_mx.row, sparse_mx.col)).transpose()
+    values = sparse_mx.data
+    shape = sparse_mx.shape
+    return coords, values, shape
 
 import networkx as nx
 import scipy
@@ -54,7 +64,7 @@ def mask_test_edges(adj, test_frac=.1, val_frac=.05, prevent_disconnect=True, ve
     # Check that diag is zero:
     assert np.diag(adj.todense()).sum() == 0
 
-    g = nx.from_scipy_sparse_matrix(adj)
+    g = nx.from_scipy_sparse_array(adj)
     orig_num_cc = nx.number_connected_components(g)
 
     adj_triu = scipy.sparse.triu(adj)  # upper triangular portion of adj matrix

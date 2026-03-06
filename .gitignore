@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pkl
+*.pt
+*.log
+*.csv
+*.txt
+htmlcov/
+*.ipynb
+*.egg-info/
+.env
+.idea/
+.vscode/
+data/
+result/
